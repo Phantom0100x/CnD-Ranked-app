@@ -2,6 +2,8 @@
   const $ = (s) => document.querySelector(s);
   const view = $('#view'), q = $('#q'), clearBtn = $('#clear-search');
 
+  let shouldAnimate = true;
+
   const state = {
     tab: 'maps',
     mapId: null,
@@ -24,8 +26,54 @@
     return r.json();
   });
 
+  function mapMatchesSearch(m, term) {
+    if (!term) return true;
+    if (!m) return false;
+
+    const matchName = (m.name || '').toLowerCase().includes(term);
+    const matchModes = (m.modes || []).some((mode) => mode.toLowerCase().includes(term));
+    const matchCallouts = (m.callouts || []).some((c) =>
+      c && ((c.name || '').toLowerCase().includes(term) ||
+            (c.where || '').toLowerCase().includes(term) ||
+            (c.note || '').toLowerCase().includes(term) ||
+            (c.category || '').toLowerCase().includes(term))
+    );
+    const matchHardpoints = (m.hardpoints || []).some((h) =>
+      h && ((h.name || '').toLowerCase().includes(term) ||
+            (h.where || '').toLowerCase().includes(term) ||
+            (h.note || '').toLowerCase().includes(term) ||
+            (h.rotationTip || '').toLowerCase().includes(term))
+    );
+    const matchKeyLocations = (m.keyLocations || []).some((k) =>
+      k && ((k.name || '').toLowerCase().includes(term) ||
+            (k.note || '').toLowerCase().includes(term) ||
+            (k.type || '').toLowerCase().includes(term))
+    );
+    const matchTips = (m.tips || []).some((t) => (t || '').toLowerCase().includes(term));
+
+    return matchName || matchModes || matchCallouts || matchHardpoints || matchKeyLocations || matchTips;
+  }
+
+  function gunMatchesSearch(g, term) {
+    if (!term) return true;
+    if (!g) return false;
+
+    const matchName = (g.name || '').toLowerCase().includes(term);
+    const matchClass = (g.class || '').toLowerCase().includes(term);
+    const matchNotes = (g.notes || '').toLowerCase().includes(term);
+    const matchTier = (g.tier || '').toLowerCase().includes(term);
+    const matchAttachments = (g.attachments || []).some((a) =>
+      a && ((a.name || '').toLowerCase().includes(term) || (a.slot || '').toLowerCase().includes(term))
+    );
+
+    return matchName || matchClass || matchNotes || matchTier || matchAttachments;
+  }
+
   function updateFromHash() {
     const hash = location.hash || '#/maps';
+    const prevTab = state.tab;
+    const prevMapId = state.mapId;
+
     if (hash.startsWith('#/maps/')) {
       const id = hash.replace('#/maps/', '').split('?')[0];
       state.tab = 'maps';
@@ -42,25 +90,37 @@
       state.tab = 'maps';
       state.mapId = null;
     }
+
+    if (prevTab !== state.tab || prevMapId !== state.mapId) {
+      shouldAnimate = true;
+    }
+
     render();
     window.scrollTo(0, 0);
   }
 
   async function init() {
+    let loadedSuccessfully = false;
     try {
       const [site, maps, guns] = await Promise.all([load('site.json'), load('maps.json'), load('guns.json')]);
-      if (site.clanName) $('#clan').textContent = site.clanName;
-      if (site.subtitle) $('#site-sub').textContent = site.subtitle;
+      if (site && site.clanName) $('#clan').textContent = site.clanName;
+      if (site && site.subtitle) $('#site-sub').textContent = site.subtitle;
       Object.assign(state, {
-        maps: maps.maps || [],
-        mapsNote: maps.note || '',
-        guns: guns.guns || [],
-        gunsNote: guns.note || ''
+        maps: (maps && maps.maps) || [],
+        mapsNote: (maps && maps.note) || '',
+        guns: (guns && guns.guns) || [],
+        gunsNote: (guns && guns.note) || ''
       });
-      updateFromHash();
+      loadedSuccessfully = true;
     } catch (e) {
-      console.error(e);
+      console.error("Data load error:", e);
       view.innerHTML = `<div class="empty"><p>Could not load data files: ${esc(e.message)}</p></div>`;
+      return;
+    }
+
+    if (loadedSuccessfully) {
+      shouldAnimate = true;
+      updateFromHash();
     }
   }
 
@@ -92,9 +152,22 @@
   }
 
   function mapDetailView(m) {
-    const hasHp = m.hardpoints && m.hardpoints.length > 0;
-    const currentHpIndex = m.hardpoints ? m.hardpoints.findIndex((h) => h.id === state.activeHp) : -1;
-    const hp = currentHpIndex >= 0 ? m.hardpoints[currentHpIndex] : (m.hardpoints ? m.hardpoints[0] : null);
+    if (!m) {
+      return `
+        <a href="#/maps" class="back-btn">‹ Back to All Maps</a>
+        <div class="empty"><p>Map not found.</p></div>
+      `;
+    }
+
+    const hardpoints = m.hardpoints || [];
+    const callouts = m.callouts || [];
+    const keyLocations = m.keyLocations || [];
+    const tips = m.tips || [];
+    const modes = m.modes || [];
+
+    const hasHp = hardpoints.length > 0;
+    const currentHpIndex = hasHp ? hardpoints.findIndex((h) => h && h.id === state.activeHp) : -1;
+    const hp = currentHpIndex >= 0 ? hardpoints[currentHpIndex] : (hasHp ? hardpoints[0] : null);
     const term = q.value.trim().toLowerCase();
 
     return `
@@ -102,16 +175,16 @@
 
       <div class="map-title-row">
         <div>
-          <h2 class="map-title">${esc(m.name)}</h2>
+          <h2 class="map-title">${esc(m.name || 'Unnamed Map')}</h2>
           <div class="chips">
-            ${m.modes.map((x) => `<span class="chip ${x === 'Hardpoint' ? 'hp-chip' : (x === 'Search & Destroy' ? 'snd-chip' : '')}">${esc(x)}</span>`).join('')}
+            ${modes.map((x) => `<span class="chip ${x === 'Hardpoint' ? 'hp-chip' : (x === 'Search & Destroy' ? 'snd-chip' : '')}">${esc(x)}</span>`).join('')}
           </div>
         </div>
       </div>
 
       <div class="mode-selector">
-        ${hasHp ? `<button class="mode-btn ${state.mode === 'hardpoint' ? 'active' : ''}" data-mode="hardpoint">🎯 Hardpoints (P1-P${m.hardpoints.length})</button>` : ''}
-        <button class="mode-btn ${state.mode === 'callouts' ? 'active' : ''}" data-mode="callouts">📍 All Callouts (${m.callouts ? m.callouts.length : 0})</button>
+        ${hasHp ? `<button class="mode-btn ${state.mode === 'hardpoint' ? 'active' : ''}" data-mode="hardpoint">🎯 Hardpoints (P1-P${hardpoints.length})</button>` : ''}
+        <button class="mode-btn ${state.mode === 'callouts' ? 'active' : ''}" data-mode="callouts">📍 All Callouts (${callouts.length})</button>
         <button class="mode-btn ${state.mode === 'snd' ? 'active' : ''}" data-mode="snd">💣 Search & Destroy</button>
       </div>
 
@@ -119,50 +192,50 @@
         ${renderTacticalSvg(m)}
         <div class="map-grid-overlay"></div>
 
-        ${state.mode === 'hardpoint' && m.hardpoints ? m.hardpoints.map((h) => `
+        ${state.mode === 'hardpoint' && hasHp ? hardpoints.map((h) => h ? `
           <div class="map-pin hp-pin ${h.id === state.activeHp ? 'active' : ''}"
-               style="left: ${h.x}%; top: ${h.y}%;"
+               style="left: ${h.x || 50}%; top: ${h.y || 50}%;"
                data-hp="${esc(h.id)}"
-               title="${esc(h.name)}">
-            P${h.number}
+               title="${esc(h.name || '')}">
+            P${h.number || ''}
           </div>
-        `).join('') : ''}
+        ` : '').join('') : ''}
 
-        ${state.mode === 'callouts' && m.callouts ? m.callouts.filter((c) => !term || c.name.toLowerCase().includes(term) || c.where.toLowerCase().includes(term)).map((c, i) => `
+        ${state.mode === 'callouts' && callouts.length ? callouts.filter((c) => c && (!term || (c.name || '').toLowerCase().includes(term) || (c.where || '').toLowerCase().includes(term) || (c.note || '').toLowerCase().includes(term))).map((c, i) => `
           <div class="map-pin callout-pin ${state.activeCallout === i ? 'active' : ''}"
                style="left: ${c.x || 50}%; top: ${c.y || 50}%;"
                data-callout-pin="${i}">
-            ${esc(c.name)}
+            ${esc(c.name || '')}
           </div>
         `).join('') : ''}
 
-        ${state.mode === 'snd' && m.keyLocations ? m.keyLocations.filter((k) => k.type.includes('S&D')).map((k) => `
+        ${state.mode === 'snd' && keyLocations.length ? keyLocations.filter((k) => k && (k.type || '').includes('S&D')).map((k) => `
           <div class="map-pin snd-pin"
-               style="left: ${k.x}%; top: ${k.y}%;"
-               title="${esc(k.name)}">
-            ${k.name.includes('A') ? 'A' : 'B'}
+               style="left: ${k.x || 50}%; top: ${k.y || 50}%;"
+               title="${esc(k.name || '')}">
+            ${(k.name || '').includes('A') ? 'A' : 'B'}
           </div>
         `).join('') : ''}
       </div>
 
       ${state.mode === 'hardpoint' && hasHp && hp ? `
         <div class="hp-rotation-bar">
-          ${m.hardpoints.map((h) => `
+          ${hardpoints.map((h) => h ? `
             <button class="hp-step-btn ${h.id === state.activeHp ? 'active' : ''}" data-hp="${esc(h.id)}">
-              P${h.number}
+              P${h.number || ''}
             </button>
-          `).join('')}
+          ` : '').join('')}
         </div>
 
         <div class="info-panel hp-panel">
           <div class="panel-title">
-            <span>🎯</span> ${esc(hp.name)}
+            <span>🎯</span> ${esc(hp.name || '')}
           </div>
-          <div class="panel-location">📍 ${esc(hp.where)}</div>
+          <div class="panel-location">📍 ${esc(hp.where || '')}</div>
 
           <div class="panel-section">
             <div class="panel-section-title">Hold Strategy & Setup</div>
-            <p class="panel-text">${esc(hp.note)}</p>
+            <p class="panel-text">${esc(hp.note || '')}</p>
           </div>
 
           ${hp.rotationTip ? `
@@ -174,10 +247,10 @@
 
           <div class="rotation-nav">
             <button class="rot-btn" data-prev-hp ${currentHpIndex <= 0 ? 'disabled' : ''}>
-              ‹ Prev (P${currentHpIndex > 0 ? m.hardpoints[currentHpIndex - 1].number : 1})
+              ‹ Prev (P${currentHpIndex > 0 && hardpoints[currentHpIndex - 1] ? hardpoints[currentHpIndex - 1].number : 1})
             </button>
-            <button class="rot-btn" data-next-hp ${currentHpIndex >= m.hardpoints.length - 1 ? 'disabled' : ''}>
-              Next (P${currentHpIndex < m.hardpoints.length - 1 ? m.hardpoints[currentHpIndex + 1].number : m.hardpoints.length}) ›
+            <button class="rot-btn" data-next-hp ${currentHpIndex >= hardpoints.length - 1 ? 'disabled' : ''}>
+              Next (P${currentHpIndex < hardpoints.length - 1 && hardpoints[currentHpIndex + 1] ? hardpoints[currentHpIndex + 1].number : hardpoints.length}) ›
             </button>
           </div>
         </div>
@@ -186,31 +259,31 @@
       ${state.mode === 'snd' ? `
         <div class="info-panel snd-panel">
           <div class="panel-title">💣 Search & Destroy Sites</div>
-          ${m.keyLocations && m.keyLocations.filter((k) => k.type.includes('S&D')).map((k) => `
+          ${keyLocations.length && keyLocations.filter((k) => k && (k.type || '').includes('S&D')).length ? keyLocations.filter((k) => k && (k.type || '').includes('S&D')).map((k) => `
             <div class="panel-section">
-              <div class="panel-section-title">${esc(k.name)}</div>
-              <p class="panel-text">📍 ${esc(k.note)}</p>
+              <div class="panel-section-title">${esc(k.name || '')}</div>
+              <p class="panel-text">📍 ${esc(k.note || '')}</p>
             </div>
-          `).join('') || '<p class="panel-text">Standard A and B bomb site placements.</p>'}
+          `).join('') : '<p class="panel-text">Standard A and B bomb site placements.</p>'}
         </div>
       ` : ''}
 
       <h3 class="sec">Callouts & Key Locations</h3>
-      ${m.callouts && m.callouts.length ? `
+      ${callouts.length ? `
         <ul class="list">
-          ${m.callouts.filter((c) => !term || c.name.toLowerCase().includes(term) || c.where.toLowerCase().includes(term)).map((c, i) => `
+          ${callouts.filter((c) => c && (!term || (c.name || '').toLowerCase().includes(term) || (c.where || '').toLowerCase().includes(term) || (c.note || '').toLowerCase().includes(term))).map((c, i) => `
             <li style="${state.activeCallout === i ? 'border-color: var(--callout-color); background: var(--panel-hover);' : ''}" data-callout-pin="${i}">
-              <b>📍 ${esc(c.name)} ${c.category ? `<span class="chip">${esc(c.category)}</span>` : ''}</b>
-              <span class="dim">${esc(c.where)}${c.note ? ' · ' + esc(c.note) : ''}</span>
+              <b>📍 ${esc(c.name || '')} ${c.category ? `<span class="chip">${esc(c.category)}</span>` : ''}</b>
+              <span class="dim">${esc(c.where || '')}${c.note ? ' · ' + esc(c.note) : ''}</span>
             </li>
           `).join('')}
         </ul>
       ` : '<p class="empty">No callouts added yet.</p>'}
 
-      ${m.tips && m.tips.length ? `
+      ${tips.length ? `
         <h3 class="sec">Clan Pro Tips</h3>
         <ul class="list">
-          ${m.tips.map((t) => `<li>💡 ${esc(t)}</li>`).join('')}
+          ${tips.map((t) => `<li>💡 ${esc(t)}</li>`).join('')}
         </ul>
       ` : ''}
     `;
@@ -218,77 +291,91 @@
 
   function mapsListView(term) {
     if (state.mapId) {
-      const map = state.maps.find((m) => m.id === state.mapId);
-      if (map) return mapDetailView(map);
+      const map = (state.maps || []).find((m) => m && m.id === state.mapId);
+      if (map) {
+        return mapDetailView(map);
+      } else {
+        return `
+          <a href="#/maps" class="back-btn">‹ Back to All Maps</a>
+          <div class="empty">
+            <p>Map "${esc(state.mapId)}" was not found or may have been removed.</p>
+          </div>
+        `;
+      }
     }
 
-    const filteredMaps = state.maps.filter((m) => {
-      if (!term) return true;
-      const matchName = m.name.toLowerCase().includes(term);
-      const matchCallouts = m.callouts && m.callouts.some((c) => c.name.toLowerCase().includes(term) || c.where.toLowerCase().includes(term));
-      const matchHp = m.hardpoints && m.hardpoints.some((h) => h.name.toLowerCase().includes(term) || h.where.toLowerCase().includes(term));
-      return matchName || matchCallouts || matchHp;
-    });
+    const filteredMaps = (state.maps || []).filter((m) => mapMatchesSearch(m, term));
 
     return `
       ${state.mapsNote ? `<p class="note">ℹ️ ${esc(state.mapsNote)}</p>` : ''}
       ${filteredMaps.length ? filteredMaps.map((m) => `
-        <a href="#/maps/${esc(m.id)}" class="card">
+        <a href="#/maps/${esc(m.id || '')}" class="card">
           <div class="card-header">
-            <h2>${esc(m.name)}</h2>
+            <h2>${esc(m.name || 'Unnamed Map')}</h2>
           </div>
           <div class="badge-row">
-            <span class="stat-badge">🎯 ${m.hardpoints ? m.hardpoints.length : 0} Hardpoints</span>
-            <span class="stat-badge">📍 ${m.callouts ? m.callouts.length : 0} Callouts</span>
+            <span class="stat-badge">🎯 ${(m.hardpoints || []).length} Hardpoints</span>
+            <span class="stat-badge">📍 ${(m.callouts || []).length} Callouts</span>
           </div>
           <div class="chips">
-            ${m.modes.map((x) => `<span class="chip ${x === 'Hardpoint' ? 'hp-chip' : (x === 'Search & Destroy' ? 'snd-chip' : '')}">${esc(x)}</span>`).join('')}
+            ${(m.modes || []).map((x) => `<span class="chip ${x === 'Hardpoint' ? 'hp-chip' : (x === 'Search & Destroy' ? 'snd-chip' : '')}">${esc(x)}</span>`).join('')}
           </div>
         </a>
-      `).join('') : '<p class="empty">No maps matching search criteria.</p>'}
+      `).join('') : `<div class="empty"><p>No maps, callouts, or hardpoints matching "<b>${esc(term)}</b>".</p></div>`}
     `;
   }
 
   function gunsView(term) {
-    const classes = ['All', ...new Set(state.guns.map((g) => g.class))];
+    const guns = state.guns || [];
+    const classes = ['All', ...new Set(guns.map((g) => g && g.class).filter(Boolean))];
     const order = { S: 0, A: 1, B: 2 };
-    const rows = state.guns
-      .filter((g) => (state.cls === 'All' || g.class === state.cls) && g.name.toLowerCase().includes(term))
-      .sort((a, b) => (order[a.tier] ?? 9) - (order[b.tier] ?? 9) || a.name.localeCompare(b.name));
+    const rows = guns
+      .filter((g) => g && (state.cls === 'All' || g.class === state.cls) && gunMatchesSearch(g, term))
+      .sort((a, b) => (order[a.tier] ?? 9) - (order[b.tier] ?? 9) || (a.name || '').localeCompare(b.name || ''));
 
     return `
       ${state.gunsNote ? `<p class="note">ℹ️ ${esc(state.gunsNote)}</p>` : ''}
       <div class="filters">
         ${classes.map((c) => `<button data-cls="${esc(c)}" class="${c === state.cls ? 'on' : ''}">${esc(c)}</button>`).join('')}
       </div>
-      ${rows.map((g) => `
-        <div class="card">
-          <h3><span class="tier ${esc(g.tier)}">${esc(g.tier)}</span>${esc(g.name)}</h3>
-          <span class="dim">${esc(g.class)}${g.notes ? ' · ' + esc(g.notes) : ''}</span>
-          ${g.attachments.length ? `
-            <div class="chips">
-              ${g.attachments.map((a) => `<span class="chip">${esc(a.slot)}: ${esc(a.name)}</span>`).join('')}
-            </div>
-          ` : '<div class="chips"><span class="chip">No build specified</span></div>'}
-        </div>
-      `).join('')}
+      ${rows.length ? rows.map((g) => {
+        const attachments = g.attachments || [];
+        return `
+          <div class="card">
+            <h3><span class="tier ${esc(g.tier || 'B')}">${esc(g.tier || 'B')}</span>${esc(g.name || 'Unnamed Gun')}</h3>
+            <span class="dim">${esc(g.class || '')}${g.notes ? ' · ' + esc(g.notes) : ''}</span>
+            ${attachments.length ? `
+              <div class="chips">
+                ${attachments.map((a) => a ? `<span class="chip">${esc(a.slot || '')}: ${esc(a.name || '')}</span>` : '').join('')}
+              </div>
+            ` : '<div class="chips"><span class="chip">No build specified</span></div>'}
+          </div>
+        `;
+      }).join('') : `<div class="empty"><p>No meta guns or attachments matching "<b>${esc(term)}</b>".</p></div>`}
     `;
   }
 
   function render() {
-    const term = q.value.trim().toLowerCase();
-    clearBtn.style.display = term ? 'block' : 'none';
+    try {
+      const term = q.value.trim().toLowerCase();
+      clearBtn.style.display = term ? 'block' : 'none';
 
-    view.innerHTML = state.tab === 'maps' ? mapsListView(term) : gunsView(term);
+      view.innerHTML = state.tab === 'maps' ? mapsListView(term) : gunsView(term);
 
-    document.querySelectorAll('.tabs a').forEach((b) => {
-      const isCurrent = b.dataset.tab === state.tab;
-      if (isCurrent) {
-        b.setAttribute('aria-current', 'page');
-      } else {
-        b.removeAttribute('aria-current');
+      if (shouldAnimate) {
+        view.classList.remove('animate-in');
+        void view.offsetWidth; // Trigger reflow to restart animation
+        view.classList.add('animate-in');
+        shouldAnimate = false;
       }
-    });
+
+      document.querySelectorAll('.tabs a').forEach((b) => {
+        b.toggleAttribute('aria-current', b.dataset.tab === state.tab);
+      });
+    } catch (err) {
+      console.error("Rendering error:", err);
+      view.innerHTML = `<div class="empty"><p>Rendering error: ${esc(err.message)}</p></div>`;
+    }
   }
 
   document.addEventListener('click', (e) => {
@@ -312,9 +399,9 @@
     }
 
     if (prevHpBtn || nextHpBtn) {
-      const map = state.maps.find((m) => m.id === state.mapId);
+      const map = (state.maps || []).find((m) => m && m.id === state.mapId);
       if (map && map.hardpoints) {
-        const idx = map.hardpoints.findIndex((h) => h.id === state.activeHp);
+        const idx = map.hardpoints.findIndex((h) => h && h.id === state.activeHp);
         if (prevHpBtn && idx > 0) state.activeHp = map.hardpoints[idx - 1].id;
         if (nextHpBtn && idx < map.hardpoints.length - 1) state.activeHp = map.hardpoints[idx + 1].id;
         render();

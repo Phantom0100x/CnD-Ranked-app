@@ -1,0 +1,22 @@
+name: Validate Data Files
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Validate JSON Data Files
+        run: |
+          node -e "JSON.parse(require('fs').readFileSync('www/data/site.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('www/data/maps.json','utf8'))"
+          node -e "JSON.parse(require('fs').readFileSync('www/data/guns.json','utf8'))"
