@@ -1,0 +1,407 @@
+{
+  "note": "Modern Warfare Ranked & Competitive Map Pool — Callouts, Hardpoint Rotations & Key Locations",
+  "maps": [
+    {
+      "id": "sub-base",
+      "name": "Sub Base",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Submarine Deck", "where": "Center submarine deck / open middle area", "note": "Contest from Catwalk or Red Container. High exposure; smoker/trophy required.", "rotationTip": "Rotate to P2 at 20s left on P1 clock. Secure Snow spawn first.", "x": 50, "y": 48 },
+        { "id": "p2", "number": 2, "name": "P2 - Lower Docks", "where": "North docks lower level near water", "note": "Hold Docks Headglitch and Submarine Alley. Watch for flankers coming from Back Snow.", "rotationTip": "Anchor player must hold Snow to maintain P2 spawns. Don't push too far toward Tunnel.", "x": 30, "y": 25 },
+        { "id": "p3", "number": 3, "name": "P3 - Generator Room", "where": "South building interior generator floor", "note": "Close-quarters SMG hill. Hold Doorway, Glass Window, and Alley cut.", "rotationTip": "Rotate through Main Street or Back Alley early to beat the enemy setup.", "x": 70, "y": 72 },
+        { "id": "p4", "number": 4, "name": "P4 - Control Tower", "where": "East elevated control room upper level", "note": "Power position overlook. Control Catwalk and Window for line-of-sight across mid.", "rotationTip": "Top Cat player holds cross while 2 players stack inside hill.", "x": 78, "y": 32 },
+        { "id": "p5", "number": 5, "name": "P5 - Back Alley Tanks", "where": "West spawn alleyway behind fuel tanks", "note": "Tight corridor hill. Hold West Gate choke and Tank headglitch.", "rotationTip": "Push through Tunnel to flip enemy spawns away from Tanks before P5 unlocks.", "x": 22, "y": 78 }
+      ],
+      "callouts": [
+        { "name": "Top Sub", "where": "Elevated platform on central submarine", "note": "Long sightline across entire middle map", "x": 52, "y": 42, "category": "Power Position" },
+        { "name": "Catwalk", "where": "Metal walkway connecting Control to Sub", "note": "Common AR lane and sniper cut", "x": 66, "y": 38, "category": "Lane" },
+        { "name": "Snow / Ice", "where": "Far north spawn area near dock edge", "note": "Critical spawn anchor for P2", "x": 25, "y": 15, "category": "Spawn" },
+        { "name": "Red Container", "where": "Red shipping container south of Sub", "note": "Cover position for P1 contest", "x": 42, "y": 62, "category": "Cover" },
+        { "name": "Generator Window", "where": "Second floor window overlooking South Alley", "note": "Holds cross into P3", "x": 72, "y": 65, "category": "Power Position" },
+        { "name": "Tunnel", "where": "Underground pipe connector west side", "note": "Flank route between P2 and P5", "x": 15, "y": 50, "category": "Connector" },
+        { "name": "A Bomb (S&D)", "where": "Lower Docks crane deck", "note": "Plant behind crane for Catwalk cover", "x": 35, "y": 28, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Generator Room courtyard", "note": "Plant near Generator window for cut off", "x": 68, "y": 78, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Lower Docks crane area", "x": 35, "y": 28 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Generator Room courtyard", "x": 68, "y": 78 },
+        { "name": "Snow Spawn", "type": "P2 Anchor", "note": "Primary North spawn point", "x": 25, "y": 15 },
+        { "name": "South Alley Spawn", "type": "P3/P5 Anchor", "note": "Primary South spawn point", "x": 80, "y": 85 }
+      ],
+      "tips": [
+        "P2 Docks hill win condition: Maintain Snow spawn control. If enemy flips Snow, push through Tunnel immediately.",
+        "Use smoke on P1 Submarine Deck to cross from Red Container safely.",
+        "On S&D A-site, watch the Catwalk snipe pick in the first 5 seconds of the round."
+      ]
+    },
+    {
+      "id": "skidrow",
+      "name": "Skidrow",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Apartments Courtyard", "where": "Center outdoor courtyard between buildings", "note": "Multi-angle contest hill. Trophy system mandatory in middle.", "rotationTip": "Control Tunnel & Hallway cuts before P1 ends to dictate P2 rotation.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Tunnel Corridor", "where": "Underground / lower tunnel passage", "note": "Tight SMG choke point hill. Hold both tunnel entrances.", "rotationTip": "Anchor player needs to watch Alley spawn to avoid getting pinched.", "x": 32, "y": 68 },
+        { "id": "p3", "number": 3, "name": "P3 - Laundromat", "where": "East building ground floor laundromat", "note": "Wallbangable walls. Hold Alley Door and Front Street.", "rotationTip": "Rotate through Bookstore early for high ground position.", "x": 75, "y": 42 },
+        { "id": "p4", "number": 4, "name": "P4 - Garage / Mechanics", "where": "West side garage courtyard", "note": "Open garage door entry. Hold Container and Back Alley.", "rotationTip": "Rotate at 25 seconds left on P3. Anchor Garage Back Fence.", "x": 22, "y": 32 },
+        { "id": "p5", "number": 5, "name": "P5 - Upper Hallway / Bedrooms", "where": "Second floor apartment hallway", "note": "Power hold hill. Hold Stairs and Window.", "rotationTip": "Control Hallway Stairs to lock out enemy pushes from Courtyard.", "x": 58, "y": 28 }
+      ],
+      "callouts": [
+        { "name": "Tunnel / Pipes", "where": "Lower underground tunnel passage", "note": "Primary flank route connecting east and west", "x": 35, "y": 65, "category": "Connector" },
+        { "name": "Bookstore", "where": "Upper floor room overlooking Front Street", "note": "Power position over P3 cut", "x": 72, "y": 30, "category": "Power Position" },
+        { "name": "Container Alley", "where": "West narrow alleyway behind Garage", "note": "Spawn anchor area for P4", "x": 18, "y": 25, "category": "Spawn" },
+        { "name": "Apartment Stairs", "where": "Interior staircase leading to P5", "note": "High contest choke point", "x": 55, "y": 35, "category": "Choke Point" },
+        { "name": "Front Street", "where": "Main asphalt road running north-south", "note": "Long AR line of sight", "x": 82, "y": 50, "category": "Lane" },
+        { "name": "A Bomb (S&D)", "where": "Courtyard near statue", "note": "Open plant site requiring Smoke cover", "x": 48, "y": 55, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Garage Interior", "note": "Close quarters plant site near back fence", "x": 20, "y": 35, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Courtyard center", "x": 48, "y": 55 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Garage interior", "x": 20, "y": 35 },
+        { "name": "Garage Spawn", "type": "P4 Anchor", "note": "West spawn area", "x": 15, "y": 20 }
+      ],
+      "tips": [
+        "On Skidrow P2 Tunnel hill, throw Trophies inside the tunnel ceiling to block incoming nades.",
+        "Controlling Bookstore is key to holding or breaking P3 Laundromat.",
+        "In S&D, a fast rush through Tunnel can catch defenders setting up at A Bomb."
+      ]
+    },
+    {
+      "id": "karachi",
+      "name": "Karachi",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Marketplace Center", "where": "Middle open market plaza with stalls", "note": "High chaos open hill. Hold Market Stalls and Rooftop cuts.", "rotationTip": "Rotate to P2 early through Cafe / Alley.", "x": 50, "y": 48 },
+        { "id": "p2", "number": 2, "name": "P2 - Hotel Building", "where": "North building ground floor and courtyard", "note": "Hold Hotel Doorway and Balcony overlook.", "rotationTip": "Anchor player holds Back Alley behind Hotel for spawns.", "x": 30, "y": 22 },
+        { "id": "p3", "number": 3, "name": "P3 - Car Dump / Parking", "where": "South parking lot with wrecked cars", "note": "Long sightline hill. Control Bus Stop and Dumpster.", "rotationTip": "Push through Street to secure P3 spawns at 20s remaining on P2.", "x": 72, "y": 78 },
+        { "id": "p4", "number": 4, "name": "P4 - Blue Building", "where": "East blue structure interior lower level", "note": "Close quarters hold. Watch Top Blue stairs and Alley.", "rotationTip": "Smash door early and place Trophies behind counter.", "x": 78, "y": 35 },
+        { "id": "p5", "number": 5, "name": "P5 - Bakery / Radio", "where": "West bakery store and alleyway", "note": "Tight corner hill. Control Back Street and Rooftop drop.", "rotationTip": "Flank through Radio room to break enemy setup.", "x": 22, "y": 70 }
+      ],
+      "callouts": [
+        { "name": "Top Hotel", "where": "Second floor balcony of Hotel building", "note": "Overlooks P2 and Market cross", "x": 32, "y": 18, "category": "Power Position" },
+        { "name": "Top Blue", "where": "Upper windows of Blue Building", "note": "Dominates East street cut", "x": 80, "y": 30, "category": "Power Position" },
+        { "name": "Market Stalls", "where": "Wooden marketplace tents in center", "note": "Cover inside P1", "x": 48, "y": 45, "category": "Cover" },
+        { "name": "Bus Stop", "where": "Covered transit shelter near Car Dump", "note": "AR headglitch for P3", "x": 68, "y": 72, "category": "Cover" },
+        { "name": "Radio Room", "where": "Small interior room near West Alley", "note": "Rotational flank path to P5", "x": 25, "y": 60, "category": "Connector" },
+        { "name": "A Bomb (S&D)", "where": "Hotel Courtyard", "note": "Plant for Top Hotel snipe cut", "x": 28, "y": 25, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Car Dump Archway", "note": "Plant near Bus Stop cover", "x": 75, "y": 75, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Hotel Courtyard", "x": 28, "y": 25 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Car Dump Archway", "x": 75, "y": 75 }
+      ],
+      "tips": [
+        "Top Hotel is the most important power position on the map — hold it for P2 and S&D A-site control.",
+        "P3 Car Dump requires smoke grenades to safely cross from Market.",
+        "In P4 Blue Building, watch out for nades dropped through roof skylight."
+      ]
+    },
+    {
+      "id": "terminal",
+      "name": "Terminal",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Security Checkpoint", "where": "Center airport security scanner area", "note": "Heavy choke hill. Hold Metal Detectors, Escalator, and Shop.", "rotationTip": "Rotate via Plane Corridor or Food Court depending on spawn anchor.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Airplane Interior", "where": "Passenger jet cabin", "note": "Extreme narrow choke hill. Hold Cockpit and Plane Ramp.", "rotationTip": "Send 1 player Burger Town high ground to cut off Burger pushes.", "x": 22, "y": 28 },
+        { "id": "p3", "number": 3, "name": "P3 - Burger Town", "where": "Food court dining hall & kitchen", "note": "Hold Counter headglitch and Escalator top.", "rotationTip": "Rotate early at 20s left on P2 to lock down Burger Kitchen.", "x": 75, "y": 32 },
+        { "id": "p4", "number": 4, "name": "P4 - Baggage Claim", "where": "Lower baggage carousels and hallway", "note": "Underground style hold. Control Lower Stairs and Ramp.", "rotationTip": "Maintain Back Baggage spawn so enemy doesn't spawn right on hill.", "x": 68, "y": 78 },
+        { "id": "p5", "number": 5, "name": "P5 - Apron / Runway Ramp", "where": "Outdoor tarmac tarmac ramp area", "note": "Long sightline hill. Hold Ramp Headglitch and Cargo Containers.", "rotationTip": "Control Plane Ramp door to cut off cabin flankers.", "x": 25, "y": 68 }
+      ],
+      "callouts": [
+        { "name": "Cockpit", "where": "Front nose of the plane", "note": "Power position overlooking Plane Ramp", "x": 15, "y": 22, "category": "Power Position" },
+        { "name": "Burger Counter", "where": "Fast food service counter", "note": "Primary headglitch inside P3", "x": 78, "y": 30, "category": "Cover" },
+        { "name": "Metal Detectors", "where": "Security scanner gates", "note": "Choke point into P1", "x": 50, "y": 52, "category": "Choke Point" },
+        { "name": "Escalators", "where": "Staircase connecting Security to Lower Baggage", "note": "Transition cut between P1 and P4", "x": 60, "y": 62, "category": "Connector" },
+        { "name": "Bookstore", "where": "Duty free book shop near Security", "note": "Power position cut into P1", "x": 42, "y": 42, "category": "Power Position" },
+        { "name": "A Bomb (S&D)", "where": "Airplane Ramp Outdoor", "note": "Plant near plane wheel for Cockpit cut", "x": 20, "y": 32, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Burger Town Seating", "note": "Plant behind pillar for Counter cover", "x": 72, "y": 35, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Plane Ramp Tarmac", "x": 20, "y": 32 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Burger Town", "x": 72, "y": 35 }
+      ],
+      "tips": [
+        "P2 Airplane hill: SMG players should hold Cockpit door, AR player holds Burger cut.",
+        "Always place a Trophy System inside Plane Cabin immediately upon capturing.",
+        "In S&D A-site, sniper pick at Cockpit window is a high probability first blood."
+      ]
+    },
+    {
+      "id": "invasion",
+      "name": "Invasion",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Central Courtyard", "where": "Middle square with fountain & trees", "note": "Multi-angle open hill. Control Palace and Cafe cuts.", "rotationTip": "Rotate to P2 Palace through West Gate early.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Main Palace / Mansion", "where": "North large two-story building interior", "note": "Power hold hill. Hold Main Staircase and Balcony.", "rotationTip": "Anchor player holds Top Palace balcony to watch Courtyard.", "x": 48, "y": 20 },
+        { "id": "p3", "number": 3, "name": "P3 - Gas Station", "where": "Southwest fuel station and pumps", "note": "Open vehicle hold. Use Gas Station roof and Tanker cover.", "rotationTip": "Push through Alley at 20s to claim P3 spawns.", "x": 20, "y": 75 },
+        { "id": "p4", "number": 4, "name": "P4 - Cafe / Bus Street", "where": "Southeast street with bus and cafe patio", "note": "Long AR sightline hill. Hold Bus headglitch.", "rotationTip": "Control East Archway to prevent enemy spawn flip.", "x": 78, "y": 72 },
+        { "id": "p5", "number": 5, "name": "P5 - Construction / Ruins", "where": "West partially built stone structure", "note": "Tight wall corners. Hold West Gate and Scaffolding.", "rotationTip": "Clean out Scaffolding early to set up Trophies inside.", "x": 22, "y": 38 }
+      ],
+      "callouts": [
+        { "name": "Top Palace / Balcony", "where": "Upper story of North Mansion", "note": "Supreme power position over mid map", "x": 48, "y": 15, "category": "Power Position" },
+        { "name": "Bus", "where": "Blue bus parked on Southeast street", "note": "Primary AR cover for P4", "x": 75, "y": 70, "category": "Cover" },
+        { "name": "West Gate", "where": "Archway connecting Palace to Construction", "note": "Choke lane between P2 and P5", "x": 30, "y": 28, "category": "Choke Point" },
+        { "name": "Cafe Patio", "where": "Outdoor dining area with tables", "note": "Flank cut into Courtyard", "x": 68, "y": 55, "category": "Connector" },
+        { "name": "A Bomb (S&D)", "where": "Courtyard Fountain", "note": "Plant for Top Palace snipe cover", "x": 50, "y": 48, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Gas Station Pumps", "note": "Plant behind station wall", "x": 22, "y": 72, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Fountain Courtyard", "x": 50, "y": 48 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Gas Station", "x": 22, "y": 72 }
+      ],
+      "tips": [
+        "Top Palace control dictates the flow of Hardpoint games on Invasion.",
+        "Rotate to P3 Gas Station at 25 seconds — getting stuck in Courtyard will cost 40+ points.",
+        "In S&D, smokes are vital for planting at A Fountain due to Top Palace sightlines."
+      ]
+    },
+    {
+      "id": "rio",
+      "name": "Rio",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Mall Center Atrium", "where": "Central shopping mall courtyard under glass dome", "note": "High engagement chaos hill. Hold Atrium Stairs and Kiosk.", "rotationTip": "Rotate to P2 via Garage Ramp or Cafe cut.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Underground Garage", "where": "Lower parking level under mall", "note": "Enclosed choke hill. Hold Pillar headglitches and Elevator shaft.", "rotationTip": "Anchor player holds Garage Ramp to keep P2 spawns.", "x": 30, "y": 75 },
+        { "id": "p3", "number": 3, "name": "P3 - VIP Lounge / Upper Bar", "where": "Second level restaurant lounge", "note": "Elevated interior hill. Control Staircase and Balcony.", "rotationTip": "AR player holds Balcony while SMG holds Lounge Entrance.", "x": 72, "y": 28 },
+        { "id": "p4", "number": 4, "name": "P4 - Street Courtyard", "where": "Outdoor street plaza west of mall", "note": "Open layout hill. Hold Statue headglitch and Side Alley.", "rotationTip": "Push through West Plaza early to secure P4 spawns.", "x": 20, "y": 45 },
+        { "id": "p5", "number": 5, "name": "P5 - Electronics Shop", "where": "East wing retail shop ground floor", "note": "Tight interior room hill. Control Front Door and Back Storage.", "rotationTip": "Throw Trophies behind checkout desk upon entry.", "x": 80, "y": 62 }
+      ],
+      "callouts": [
+        { "name": "Atrium Stairs", "where": "Main stairs connecting ground to upper mall", "note": "Heavy traffic choke point", "x": 52, "y": 42, "category": "Choke Point" },
+        { "name": "Garage Ramp", "where": "Sloped driveway into lower garage", "note": "Primary access cut for P2", "x": 32, "y": 65, "category": "Connector" },
+        { "name": "VIP Balcony", "where": "Second floor railing overlooking Atrium", "note": "Power position over mid", "x": 68, "y": 32, "category": "Power Position" },
+        { "name": "West Plaza", "where": "Outdoor square near fountain", "note": "P4 spawn area", "x": 15, "y": 40, "category": "Spawn" },
+        { "name": "A Bomb (S&D)", "where": "Atrium Center Kiosk", "note": "Plant for VIP Balcony line-of-sight", "x": 48, "y": 52, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Garage Pillar B", "note": "Close quarters plant site", "x": 28, "y": 78, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Atrium Center", "x": 48, "y": 52 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Lower Garage", "x": 28, "y": 78 }
+      ],
+      "tips": [
+        "On Rio P2 Garage hill, place trophy systems on overhead pillars to prevent nade wipes.",
+        "VIP Lounge control is essential for breaking P1 and transitioning to P3.",
+        "Use West Plaza fast push in S&D to catch defenders rotating from Garage."
+      ]
+    },
+    {
+      "id": "vista",
+      "name": "Vista",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Resort Plaza", "where": "Central outdoor garden and fountain area", "note": "Fast paced hill. Control Gazebo and Promenade cuts.", "rotationTip": "Rotate to P2 through Cliffside Path at 20s.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Cliffside Restaurant", "where": "North glass pavilion dining room", "note": "High ground power hill. Hold Patio and Deck entry.", "rotationTip": "Anchor player holds Cliff Walkway for spawns.", "x": 45, "y": 20 },
+        { "id": "p3", "number": 3, "name": "P3 - Wine Cellar / Lower Storage", "where": "Basement level underground storage", "note": "Tight SMG hill. Hold Cellar Door and Tunnel.", "rotationTip": "SMG players push down Cellar Stairs first.", "x": 75, "y": 70 },
+        { "id": "p4", "number": 4, "name": "P4 - Pool Deck", "where": "West outdoor swimming pool courtyard", "note": "Open water hill. Hold Cabana headglitch and Pool Lounge.", "rotationTip": "Control Cabanas early to keep P4 spawns.", "x": 22, "y": 45 },
+        { "id": "p5", "number": 5, "name": "P5 - Upper Promenade", "where": "East elevated walkway and shops", "note": "Long sightline hill. Hold Promenade Arch and Steps.", "rotationTip": "Rotate through Main Lobby to cut off enemy team.", "x": 78, "y": 32 }
+      ],
+      "callouts": [
+        { "name": "Cliff Walkway", "where": "Narrow scenic path along north edge", "note": "P2 spawn anchor lane", "x": 40, "y": 15, "category": "Lane" },
+        { "name": "Cabanas", "where": "Shaded lounge huts by Pool Deck", "note": "Cover and headglitch for P4", "x": 18, "y": 42, "category": "Cover" },
+        { "name": "Gazebo", "where": "Wooden pavilion near Plaza", "note": "Mid map power position", "x": 52, "y": 45, "category": "Power Position" },
+        { "name": "Cellar Stairs", "where": "Staircase going down to P3", "note": "Primary choke point for P3", "x": 70, "y": 62, "category": "Choke Point" },
+        { "name": "A Bomb (S&D)", "where": "Restaurant Patio", "note": "Plant near cliff glass for Cliff Walkway cut", "x": 42, "y": 22, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Pool Deck Bar", "note": "Plant behind bar counter", "x": 24, "y": 48, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Restaurant Patio", "x": 42, "y": 22 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Pool Deck Bar", "x": 24, "y": 48 }
+      ],
+      "tips": [
+        "Cliff Walkway control guarantees P2 spawns on Vista.",
+        "Throw smokes across Pool Deck when breaching P4 from Plaza.",
+        "In P3 Wine Cellar, watch for wallbangs through wooden cellar barrels."
+      ]
+    },
+    {
+      "id": "lithium",
+      "name": "Lithium",
+      "modes": ["Hardpoint", "Hijack"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Main Lab Center", "where": "Central research laboratory floor", "note": "High energy hill. Hold Glass Room and Catwalk cuts.", "rotationTip": "Rotate to P2 early through Extraction Bay.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Extraction Bay", "where": "North industrial processing room", "note": "Heavy machinery cover. Hold Tank Headglitch and Crane.", "rotationTip": "Anchor player holds North Ramp for team spawns.", "x": 35, "y": 22 },
+        { "id": "p3", "number": 3, "name": "P3 - Cooling Towers", "where": "South outdoor cooling basin", "note": "Long AR sightline. Hold Basin Wall and Pipe Bridge.", "rotationTip": "Rotate at 22s left on P2 to secure Basin spawns.", "x": 68, "y": 78 },
+        { "id": "p4", "number": 4, "name": "P4 - Control Room", "where": "East elevated monitoring suite", "note": "High ground power hold. Control Window and Stairs.", "rotationTip": "Lock down Control Window to suppress mid movement.", "x": 80, "y": 38 },
+        { "id": "p5", "number": 5, "name": "P5 - Storage Hangar", "where": "West cargo bay with shipping crates", "note": "Close quarters SMG hill. Hold Hangar Doors and Crates.", "rotationTip": "Push West Corridor to clear Hangar defenders.", "x": 20, "y": 60 }
+      ],
+      "callouts": [
+        { "name": "Control Window", "where": "Upper glass window in Control Room", "note": "Dominates P1 and Catwalk", "x": 78, "y": 35, "category": "Power Position" },
+        { "name": "Pipe Bridge", "where": "Overhead pipeline connecting Lab to Towers", "note": "Cross line of sight lane", "x": 60, "y": 65, "category": "Lane" },
+        { "name": "Crane Deck", "where": "Elevated crane platform in Extraction Bay", "note": "Power position for P2", "x": 32, "y": 18, "category": "Power Position" },
+        { "name": "West Corridor", "where": "Narrow hallway leading to Storage Hangar", "note": "Choke point lane", "x": 25, "y": 52, "category": "Connector" }
+      ],
+      "keyLocations": [
+        { "name": "North Spawns", "type": "P2 Anchor", "note": "Extraction Bay back area", "x": 30, "y": 15 },
+        { "name": "South Spawns", "type": "P3 Anchor", "note": "Cooling basin back wall", "x": 72, "y": 85 }
+      ],
+      "tips": [
+        "Control Room window is the key power position on Lithium.",
+        "Always place Trophy System inside P1 Main Lab before trading kills.",
+        "Rotate to P3 early — the long sightline on Pipe Bridge makes late rotations deadly."
+      ]
+    },
+    {
+      "id": "reactor-u92",
+      "name": "Reactor U92",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Reactor Core Chamber", "where": "Central round reactor room floor", "note": "Heavy cover hill. Hold Core Pillar and Upper Ring.", "rotationTip": "Rotate to P2 via Turbine Hall corridor.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Turbine Hall", "where": "North industrial turbine generator bay", "note": "Long sightline hill. Hold Turbine Deck and Crane cut.", "rotationTip": "Anchor player holds Turbine North Gate for spawns.", "x": 48, "y": 20 },
+        { "id": "p3", "number": 3, "name": "P3 - Decontamination Lab", "where": "South chemical wash station", "note": "Tight interior room hill. Hold Shower Door and Hallway.", "rotationTip": "SMG players push Decon Hallway first.", "x": 70, "y": 75 },
+        { "id": "p4", "number": 4, "name": "P4 - Command Deck", "where": "East 2nd floor observation room", "note": "High ground power hill. Control Balcony and Steps.", "rotationTip": "Maintain Command Deck balcony to watch Core.", "x": 82, "y": 42 },
+        { "id": "p5", "number": 5, "name": "P5 - Auxiliary Power Yard", "where": "West outdoor transformer yard", "note": "Outdoor transformer cover hill. Hold Fence Headglitch.", "rotationTip": "Rotate through West Tunnel at 20s remaining.", "x": 18, "y": 58 }
+      ],
+      "callouts": [
+        { "name": "Upper Core Ring", "where": "Circular balcony around Reactor Core", "note": "Power position over P1", "x": 50, "y": 42, "category": "Power Position" },
+        { "name": "Turbine Deck", "where": "Elevated platform near North generators", "note": "Primary AR position for P2", "x": 45, "y": 18, "category": "Cover" },
+        { "name": "Shower Door", "where": "Decontamination entranceway", "note": "Choke point into P3", "x": 68, "y": 70, "category": "Choke Point" },
+        { "name": "A Bomb (S&D)", "where": "Reactor Core Center", "note": "Plant behind core pillar for Ring cover", "x": 50, "y": 52, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Turbine Hall Floor", "note": "Plant near turbine headglitch", "x": 46, "y": 22, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Reactor Core Center", "x": 50, "y": 52 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Turbine Hall Floor", "x": 46, "y": 22 }
+      ],
+      "tips": [
+        "Upper Core Ring dominates both P1 Core and transition routes.",
+        "In P3 Decon Lab, place trophies high on the shower frame to catch nades.",
+        "For S&D B-site, use smokes to cross Turbine Hall safely."
+      ]
+    },
+    {
+      "id": "rooftops",
+      "name": "Rooftops",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Helipad Plaza", "where": "Central high rise helicopter landing pad", "note": "Open sky hill. Hold Helipad Ramp, AC Units, and Stairs.", "rotationTip": "Rotate to P2 via Lounge Glass Doors at 20s.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Penthouse Lounge", "where": "North luxury indoor glass lounge", "note": "Indoor glass wall hill. Control Bar Counter and Stairs.", "rotationTip": "Anchor holds Back Lounge balcony for North spawns.", "x": 52, "y": 20 },
+        { "id": "p3", "number": 3, "name": "P3 - HVAC Maintenance Yard", "where": "South rooftop ventilation units", "note": "Dense cover hill. Hold AC Duct headglitch and Catwalk.", "rotationTip": "SMG players clear AC ducts early.", "x": 72, "y": 78 },
+        { "id": "p4", "number": 4, "name": "P4 - Skybridge Walkway", "where": "East glass bridge connecting towers", "note": "Extreme choke lane hill. Hold Bridge Ends.", "rotationTip": "Trophy System mandatory on bridge center.", "x": 82, "y": 48 },
+        { "id": "p5", "number": 5, "name": "P5 - Construction Crane Base", "where": "West tower scaffolding & crane base", "note": "Elevated corner hill. Control Crane Ladder and Ramp.", "rotationTip": "Rotate early through West Alley to secure Crane.", "x": 18, "y": 52 }
+      ],
+      "callouts": [
+        { "name": "Helipad Ramp", "where": "Sloped access ramp up to Helipad", "note": "Choke point cut into P1", "x": 48, "y": 55, "category": "Choke Point" },
+        { "name": "AC Ducts", "where": "Large metal HVAC ventilation boxes", "note": "Primary cover in Maintenance Yard", "x": 70, "y": 72, "category": "Cover" },
+        { "name": "Lounge Bar", "where": "Glass lounge service counter", "note": "Headglitch inside P2", "x": 54, "y": 18, "category": "Power Position" },
+        { "name": "A Bomb (S&D)", "where": "Helipad Center", "note": "Open plant site for Penthouse snipe cut", "x": 50, "y": 48, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Skybridge Middle", "note": "Tight choke plant site", "x": 82, "y": 50, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Helipad Center", "x": 50, "y": 48 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Skybridge Middle", "x": 82, "y": 50 }
+      ],
+      "tips": [
+        "P4 Skybridge is a heavy grenade spam area — pack 2 Trophy Systems.",
+        "Penthouse Lounge glass walls can be shot through — utilize bullet penetration.",
+        "In S&D, holding the Crane Ladder stops all West tower flanks."
+      ]
+    },
+    {
+      "id": "munition",
+      "name": "Munition",
+      "modes": ["Hardpoint", "Search & Destroy", "Hijack"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Central Armory Depot", "where": "Middle ammo storage warehouse ground floor", "note": "Multi-door warehouse hill. Hold Main Bay Door and Overhead Crane.", "rotationTip": "Rotate to P2 through Rail Yard at 20s.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Rail Yard Loading Docks", "where": "North train tracks and boxcars", "note": "Long sightline hill. Hold Boxcar headglitch and Ramp.", "rotationTip": "Anchor player holds Back Train Depot for spawns.", "x": 48, "y": 20 },
+        { "id": "p3", "number": 3, "name": "P3 - Bunker Command", "where": "South underground concrete bunker", "note": "Tight interior bunker hill. Control Bunker Blast Door and Tunnel.", "rotationTip": "SMG players push Blast Door early.", "x": 70, "y": 78 },
+        { "id": "p4", "number": 4, "name": "P4 - Fuel Depot / Silos", "where": "East outdoor fuel storage tanks", "note": "Open silo hill. Hold Silo Catwalk and Pipe Cut.", "rotationTip": "Lock down Silo Catwalk for line of sight across mid.", "x": 80, "y": 45 },
+        { "id": "p5", "number": 5, "name": "P5 - Vehicle Repair Bay", "where": "West garage workshop", "note": "Close quarters garage. Hold Lift Gate and Mechanics Pit.", "rotationTip": "Rotate early through West Gate to claim Garage.", "x": 20, "y": 52 }
+      ],
+      "callouts": [
+        { "name": "Overhead Crane", "where": "Catwalk above Central Armory", "note": "Power position over P1", "x": 52, "y": 42, "category": "Power Position" },
+        { "name": "Boxcar", "where": "Red freight train car in Rail Yard", "note": "Cover and headglitch for P2", "x": 45, "y": 18, "category": "Cover" },
+        { "name": "Bunker Blast Door", "where": "Heavy steel door into P3", "note": "Choke point entrance", "x": 68, "y": 72, "category": "Choke Point" },
+        { "name": "Silo Catwalk", "where": "Elevated walkway on Fuel Silo", "note": "High sightline over East side", "x": 82, "y": 40, "category": "Power Position" },
+        { "name": "A Bomb (S&D)", "where": "Rail Yard Platform", "note": "Plant behind boxcar cover", "x": 46, "y": 22, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Fuel Silo Center", "note": "Plant near fuel pipe", "x": 78, "y": 48, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Rail Yard Platform", "x": 46, "y": 22 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Fuel Silo Center", "x": 78, "y": 48 }
+      ],
+      "tips": [
+        "Overhead Crane is the best power spot for defending or breaking P1 Armory.",
+        "In P3 Bunker, watch out for smoke and thermal scope rushes.",
+        "Rail Yard spawn anchor is vital to winning P2."
+      ]
+    },
+    {
+      "id": "lotus",
+      "name": "Lotus",
+      "modes": ["Hardpoint", "Search & Destroy", "Hijack"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Lotus Garden Atrium", "where": "Central courtyard with lotus pond and archways", "note": "Open outdoor hill. Hold Archways, Bridge, and Pillar headglitches.", "rotationTip": "Rotate to P2 Tea House early at 20s.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Grand Tea House", "where": "North traditional wooden building interior", "note": "Indoor wooden room hill. Hold Front Veranda and Sliding Doors.", "rotationTip": "Anchor holds Back Bamboo Garden for team spawns.", "x": 50, "y": 20 },
+        { "id": "p3", "number": 3, "name": "P3 - Courtyard Pavilion", "where": "South open stone pavilion", "note": "Stone pillar cover hill. Hold Stair Cuts and South Wall.", "rotationTip": "Rotate through East Corridor to secure P3 early.", "x": 72, "y": 78 },
+        { "id": "p4", "number": 4, "name": "P4 - Lantern Corridor", "where": "East covered hallway with hanging lanterns", "note": "Narrow choke lane hill. Hold Corridor Entry and Window.", "rotationTip": "Place Trophies on hallway pillars upon setup.", "x": 80, "y": 48 },
+        { "id": "p5", "number": 5, "name": "P5 - Rock Garden / Shrine", "where": "West zen stone garden", "note": "Low cover open hill. Control Shrine Arch and Rock headglitch.", "rotationTip": "Rotate early through West Gate to hold Shrine.", "x": 20, "y": 52 }
+      ],
+      "callouts": [
+        { "name": "Front Veranda", "where": "Porch area of Grand Tea House", "note": "Power position over P1 Garden", "x": 50, "y": 28, "category": "Power Position" },
+        { "name": "Lotus Bridge", "where": "Small stone bridge over central pond", "note": "Choke point crossing into P1", "x": 50, "y": 55, "category": "Choke Point" },
+        { "name": "Bamboo Garden", "where": "Dense bamboo patch behind Tea House", "note": "North spawn anchor point", "x": 50, "y": 12, "category": "Spawn" },
+        { "name": "Shrine Arch", "where": "Torii gate at Rock Garden entrance", "note": "Cover position for P5", "x": 24, "y": 48, "category": "Cover" },
+        { "name": "A Bomb (S&D)", "where": "Tea House Porch", "note": "Plant near Veranda pillar", "x": 48, "y": 24, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Rock Garden Shrine", "note": "Plant behind main rock cover", "x": 18, "y": 54, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Tea House Porch", "x": 48, "y": 24 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Rock Garden Shrine", "x": 18, "y": 54 }
+      ],
+      "tips": [
+        "Tea House Veranda gives total control over rotations into P1 and P2.",
+        "Smokes are necessary to capture P1 Lotus Garden safely.",
+        "Bamboo Garden anchor ensures comfortable 50+ point holds on P2."
+      ]
+    },
+    {
+      "id": "coal",
+      "name": "Coal",
+      "modes": ["Search & Destroy"],
+      "hardpoints": [],
+      "callouts": [
+        { "name": "Catwalk", "where": "Elevated metal gantry above coal sorter", "note": "Primary sniper line of sight across mid", "x": 50, "y": 38, "category": "Power Position" },
+        { "name": "Train Car A", "where": "Black hopper car near A-site rail", "note": "A Bomb plant cover", "x": 30, "y": 28, "category": "Cover" },
+        { "name": "Silo Tower", "where": "Tall concrete coal silo", "note": "Overlooks B Bomb approach lane", "x": 75, "y": 68, "category": "Power Position" },
+        { "name": "Conveyor Belt", "where": "Enclosed sloped conveyor pipe", "note": "Flank tunnel connecting east and west", "x": 62, "y": 45, "category": "Connector" },
+        { "name": "A Bomb (S&D)", "where": "North Train Depot Platform", "note": "Plant near Train Car A for Catwalk cut", "x": 28, "y": 25, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "South Silo Courtyard", "note": "Plant behind cement barrier", "x": 72, "y": 72, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Train Depot Platform", "x": 28, "y": 25 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Silo Courtyard", "x": 72, "y": 72 }
+      ],
+      "tips": [
+        "In Coal S&D, holding Catwalk with a sniper locks down enemy mid pushes.",
+        "Use Conveyor Belt for silent flanks when attacking B Bomb."
+      ]
+    },
+    {
+      "id": "630-park",
+      "name": "630 Park",
+      "modes": ["Hardpoint", "Search & Destroy"],
+      "hardpoints": [
+        { "id": "p1", "number": 1, "name": "P1 - Memorial Plaza", "where": "Central park plaza around the main statue", "note": "Open park hill. Hold Statue headglitch, Gazebo, and West Path.", "rotationTip": "Rotate to P2 Playground through East Walkway at 20s.", "x": 50, "y": 50 },
+        { "id": "p2", "number": 2, "name": "P2 - Park Playground", "where": "North play area with equipment and fence", "note": "Hold Playground Structure and Fence headglitch.", "rotationTip": "Anchor player holds North Gate for spawns.", "x": 48, "y": 22 },
+        { "id": "p3", "number": 3, "name": "P3 - Boat House / Pond", "where": "South wooden boat house deck by the lake", "note": "Deck cover hill. Hold Dock Ramp and Bridge cut.", "rotationTip": "SMG player holds Boat House interior.", "x": 72, "y": 78 },
+        { "id": "p4", "number": 4, "name": "P4 - Park Cafe / Pavilion", "where": "East brick pavilion outdoor seating", "note": "High ground patio hill. Hold Patio Steps and Archway.", "rotationTip": "Lock down Pavilion Archway early.", "x": 80, "y": 42 },
+        { "id": "p5", "number": 5, "name": "P5 - West Rose Garden", "where": "West stone wall garden and fountain", "note": "Enclosed wall hill. Hold Garden Arch and Fountain headglitch.", "rotationTip": "Rotate through West Path to claim Garden early.", "x": 20, "y": 52 }
+      ],
+      "callouts": [
+        { "name": "Statue", "where": "Central memorial statue in P1", "note": "Primary mid headglitch cover", "x": 50, "y": 48, "category": "Cover" },
+        { "name": "North Gate", "where": "Iron park gate behind Playground", "note": "P2 North spawn anchor", "x": 48, "y": 14, "category": "Spawn" },
+        { "name": "Boat House Deck", "where": "Wooden pier on South pond", "note": "P3 hill deck area", "x": 70, "y": 75, "category": "Cover" },
+        { "name": "A Bomb (S&D)", "where": "Playground Center", "note": "Plant near slide structure", "x": 46, "y": 24, "category": "Bomb Site" },
+        { "name": "B Bomb (S&D)", "where": "Boat House Ramp", "note": "Plant near wooden ramp cut", "x": 74, "y": 76, "category": "Bomb Site" }
+      ],
+      "keyLocations": [
+        { "name": "A Bomb", "type": "S&D Site", "note": "Playground Center", "x": 46, "y": 24 },
+        { "name": "B Bomb", "type": "S&D Site", "note": "Boat House Ramp", "x": 74, "y": 76 }
+      ],
+      "tips": [
+        "Control Statue headglitch to dominate P1 rotations.",
+        "North Gate spawn anchor guarantees 45+ points on P2 Playground.",
+        "Use smokes on Boat House deck during S&D B-site plants."
+      ]
+    }
+  ]
+}

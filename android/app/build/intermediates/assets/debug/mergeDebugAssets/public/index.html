@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0d1117">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>CnD Ranked - MW Maps & Callouts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand">
+        <span class="brand-icon">🗺️</span>
+        <div>
+          <h1 id="clan">CnD Ranked</h1>
+          <span class="sub" id="site-sub">MW Maps & Callouts Companion</span>
+        </div>
+      </div>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input id="q" type="search" placeholder="Search maps, callouts or hardpoints..." aria-label="Search maps, callouts or hardpoints">
+      <button id="clear-search" class="clear-btn" aria-label="Clear search" style="display:none;">✕</button>
+    </div>
+  </header>
+
+  <main id="view" aria-live="polite"></main>
+
+  <nav class="tabs" aria-label="Sections">
+    <button data-tab="maps" aria-current="page">
+      <span class="tab-icon">🗺️</span>
+      <span class="tab-label">Maps</span>
+    </button>
+    <button data-tab="guns">
+      <span class="tab-icon">🔫</span>
+      <span class="tab-label">Meta Guns</span>
+    </button>
+  </nav>
+
+  <script src="app.js"></script>
+</body>
+</html>
