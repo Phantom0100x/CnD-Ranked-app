@@ -1,0 +1,23 @@
+{
+  "note": "Seed list from public MW4 tier lists (Oct-Nov 2026). Sources disagree, so only M4 and ISO Nightshade (S in most lists) are marked S. Re-rank to match what your clan actually runs; fill in attachments from the Gunsmith.",
+  "guns": [
+    { "name": "M4",             "class": "Assault Rifle",   "tier": "S", "attachments": [], "notes": "Top of most lists at launch" },
+    { "name": "ISO Nightshade", "class": "SMG",             "tier": "S", "attachments": [], "notes": "" },
+    { "name": "Han 86",         "class": "Assault Rifle",   "tier": "A", "attachments": [], "notes": "" },
+    { "name": "Kastov 762",     "class": "Assault Rifle",   "tier": "A", "attachments": [], "notes": "" },
+    { "name": "Axion",          "class": "Assault Rifle",   "tier": "A", "attachments": [], "notes": "" },
+    { "name": "Oris 8.6",       "class": "Marksman Rifle",  "tier": "A", "attachments": [], "notes": "" },
+    { "name": "Signal 50",      "class": "Sniper Rifle",    "tier": "A", "attachments": [], "notes": "" },
+    { "name": "KG-7 Vulcan",    "class": "Sniper Rifle",    "tier": "A", "attachments": [], "notes": "" },
+    { "name": "Type 73",        "class": "LMG",             "tier": "B", "attachments": [], "notes": "" },
+    { "name": "Rezi 12",        "class": "Shotgun",         "tier": "A", "attachments": [], "notes": "Best shotgun in several lists" }
+  ],
+  "_example": {
+    "name": "Example Gun", "class": "SMG", "tier": "B",
+    "attachments": [
+      { "slot": "Barrel", "name": "Long Barrel" },
+      { "slot": "Muzzle", "name": "Tactical Silencer" }
+    ],
+    "notes": "Why we run it"
+  }
+}
