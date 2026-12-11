@@ -4,7 +4,7 @@
             "outputFile": "com.cndranked.app-mergeDebugResources-34:/values-sw600dp-v13/values-sw600dp-v13.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\azzae\\.gradle\\caches\\8.11.1\\transforms\\b460d64ee60da6258db801269973dc75\\transformed\\appcompat-1.6.1\\res\\values-sw600dp-v13\\values-sw600dp-v13.xml",
+                    "source": "C:\\Users\\azzae\\.gradle\\caches\\8.13\\transforms\\958aadf57c8da33f7c3443814c31775d\\transformed\\appcompat-1.6.1\\res\\values-sw600dp-v13\\values-sw600dp-v13.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\azzae\\.gradle\\caches\\8.11.1\\transforms\\88673ae6d2042d7b542b3b62202ae19c\\transformed\\material-1.11.0\\res\\values-sw600dp-v13\\values-sw600dp-v13.xml",
+                    "source": "C:\\Users\\azzae\\.gradle\\caches\\8.13\\transforms\\52429ea8d59bde2eef9a54d20a30b107\\transformed\\material-1.11.0\\res\\values-sw600dp-v13\\values-sw600dp-v13.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,10,11,12,13,14",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4",
