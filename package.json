@@ -1,8 +1,8 @@
 {
-  "name": "mw4-clan-hub",
-  "version": "0.1.0",
+  "name": "cnd-ranked-app",
+  "version": "1.0.0",
   "private": true,
-  "description": "Ranked maps (callouts, key locations) and meta guns for our MW4 clan. Web + Android.",
+  "description": "CnD Ranked - Modern Warfare Maps, Callouts & Hardpoints Companion App",
   "scripts": {
     "dev": "npx serve www",
     "android:add": "cap add android",
@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
     "@capacitor/core": "^7.0.0"
   },
   "devDependencies": {

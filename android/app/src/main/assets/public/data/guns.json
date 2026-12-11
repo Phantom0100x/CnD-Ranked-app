@@ -1,0 +1,52 @@
+{
+  "note": "CDL 2026 Meta Guns & Class Builds for Ranked Play.",
+  "guns": [
+    {
+      "name": "MCW",
+      "class": "Assault Rifle",
+      "tier": "S",
+      "notes": "Primary competitive AR. Low recoil, long range consistency.",
+      "attachments": [
+        { "slot": "Muzzle", "name": "L4R Flash Hider" },
+        { "slot": "Barrel", "name": "16.5 Heavy Barrel" },
+        { "slot": "Optic", "name": "MK3 Reflector" },
+        { "slot": "Stock", "name": "MCW Lancer Tactical Stock" },
+        { "slot": "Underbarrel", "name": "DR-6 Handstop" }
+      ]
+    },
+    {
+      "name": "Rival-9",
+      "class": "SMG",
+      "tier": "S",
+      "notes": "Primary competitive SMG. High mobility, fast strafe speed.",
+      "attachments": [
+        { "slot": "Muzzle", "name": "Purifier Muzzle Brake" },
+        { "slot": "Barrel", "name": "Rival-C Clear Shot Barrel" },
+        { "slot": "Underbarrel", "name": "DR-6 Handstop" },
+        { "slot": "Rear Grip", "name": "Rival Vice Assault Grip" },
+        { "slot": "Stock", "name": "MTZ Marauder Stock" }
+      ]
+    },
+    {
+      "name": "KATT-AMR",
+      "class": "Sniper Rifle",
+      "tier": "A",
+      "notes": "S&D Sniper choice for single-shot kills.",
+      "attachments": [
+        { "slot": "Barrel", "name": "ZANG-34 Barrel" },
+        { "slot": "Ammunition", "name": ".50 Cal High Grain" },
+        { "slot": "Stock", "name": "Tactical Stock Pad" }
+      ]
+    },
+    {
+      "name": "Renetti",
+      "class": "Pistol",
+      "tier": "A",
+      "notes": "Standard secondary handgun for fast weapon swaps.",
+      "attachments": [
+        { "slot": "Muzzle", "name": "Competition Muzzle" },
+        { "slot": "Rear Grip", "name": "EXF Solarflare Grip" }
+      ]
+    }
+  ]
+}

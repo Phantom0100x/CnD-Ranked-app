@@ -1,45 +1,80 @@
-# MW4 Clan Hub
+# CnD Ranked — MW Maps & Callouts Companion App
 
-A small website and Android app for our Modern Warfare 4 clan: ranked maps (callouts, key locations) and meta guns. All content lives in two JSON files, so anyone on the team can update it with a pull request.
+A local Android companion application and web guide for Modern Warfare ranked play:
+- **Interactive Modern Warfare Maps**: Sub Base, Skidrow, Karachi, Terminal, Invasion, Rio, Vista, Lithium, Reactor U92, Rooftops, Munition, Lotus, Coal, 630 Park.
+- **Hardpoint Rotations (P1 - P5)**: Interactive map pins for each hill with exact locations, hold strategies, setup angles, and rotation timing advice.
+- **Callouts & S&D Bomb Sites**: Complete callout lists and tactical bomb site overlays.
+- **Meta Guns**: Class builds & tier lists for competitive play.
 
-Not affiliated with Activision. Call of Duty is a trademark of Activision Publishing, Inc.
+---
 
-## Edit the content
+## 📱 How to Build & Sideload the Local Android App
 
-| File | What it holds |
-|---|---|
-| `www/data/site.json` | Clan name |
-| `www/data/maps.json` | Maps, modes, callouts, key locations, tips (see `_example`) |
-| `www/data/guns.json` | Guns, class, tier (S/A/B), attachments (see `_example`) |
+### Method 1: Open and Build in Android Studio
+1. Open **Android Studio**.
+2. Click **Open** and select the project folder (or the `android/` subfolder).
+3. Android Studio will automatically perform a Gradle Sync.
+4. Connect your Android phone via USB (with **USB Debugging** enabled in Developer Options) or start an Android Emulator.
+5. Click the green **Run** button (or press `Shift + F10`) to build and launch the app directly on your device.
 
-Callouts and attachment builds start empty on purpose: the clan knows the names it actually calls, so fill those in. To add a map image, put it in `www/img/` and set `"image": "img/your-map.jpg"`.
+---
 
-## Run the website locally
+### Method 2: Build the Sideloadable `.apk` via Command Line (Gradle)
+If you want to create an `.apk` file to copy to your mobile device:
 
 ```bash
-npm install
+# Navigate to the android directory
+cd android
+
+# Build debug APK
+./gradlew assembleDebug
+```
+
+The compiled sideloadable APK file will be located at:
+`android/app/build/outputs/apk/debug/app-debug.apk`
+
+#### Installing (Sideloading) on Android Mobile:
+1. Transfer `app-debug.apk` to your Android phone (via USB, Discord, Drive, or AirDrop/Nearby Share).
+2. Open the `.apk` file on your phone using any File Manager.
+3. Allow **Install from unknown sources** if prompted by Android.
+4. Tap **Install** and open **CnD Ranked**.
+
+---
+
+## 💻 Web Development / Local Browser Test
+To test in a local browser:
+
+```bash
+# Serve www directory
 npm run dev
+# or open www/index.html in any modern web browser
 ```
 
-## Get the Android app to the team
+---
 
-**Easiest: let GitHub build it.**
-1. Push to `main`. The *Build Android APK* workflow runs (Actions tab).
-2. Download `app-debug.apk` from the run's artifacts, or tag a release (`git tag v0.1.0 && git push --tags`) and it's attached to the Release page.
-3. Teammates open the APK on their phone and allow "install from unknown sources". The debug APK is signed with a debug key, which is fine for sideloading inside a clan.
+## 📁 Project Structure
 
-**Build locally** (needs Android Studio and JDK 21):
-```bash
-npm install
-npx cap add android
-npx cap sync android
-npx cap open android      # then Run in Android Studio
 ```
-Run `npx cap sync android` again after changing anything in `www/`.
+├── android/                   # Android Native Studio Project
+│   ├── app/build.gradle.kts   # App build configuration & dependencies
+│   └── app/src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/cndranked/app/MainActivity.kt  # Native Activity & Back Button
+│       └── assets/public/     # Bundled local offline web app & map data
+├── www/                       # Web Source Assets
+│   ├── index.html             # App layout
+│   ├── style.css              # Dark tactical mobile UI styles
+│   ├── app.js                 # Interactive map visualizer & logic
+│   └── data/
+│       ├── maps.json          # All MW maps, callouts, and hardpoints (P1-P5)
+│       ├── guns.json          # Meta weapon builds
+│       └── site.json          # App title & subtitle metadata
+└── capacitor.config.json      # Capacitor configuration
+```
 
-## Website hosting
-Enable *Settings > Pages > Source: GitHub Actions*. The *Deploy website* workflow publishes `www/` on every change.
+---
 
-## Before you ship
-- Change `appId` in `capacitor.config.json` (e.g. `com.yourclan.mw4hub`) before the first install; changing it later makes Android treat it as a different app.
-- Update `clanName` in `site.json`.
+## 🎯 How to Add or Edit Maps & Callouts
+All map data is stored locally in `www/data/maps.json` (and mirrored in `android/app/src/main/assets/public/data/maps.json`). You can update callout names, add new hardpoint locations, or adjust rotation tips at any time.
+
+*Not affiliated with Activision. Call of Duty is a trademark of Activision Publishing, Inc.*
