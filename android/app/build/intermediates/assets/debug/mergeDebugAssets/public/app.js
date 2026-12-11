@@ -24,6 +24,28 @@
     return r.json();
   });
 
+  function updateFromHash() {
+    const hash = location.hash || '#/maps';
+    if (hash.startsWith('#/maps/')) {
+      const id = hash.replace('#/maps/', '').split('?')[0];
+      state.tab = 'maps';
+      if (state.mapId !== id) {
+        state.mapId = id;
+        state.mode = 'hardpoint';
+        state.activeHp = 'p1';
+        state.activeCallout = null;
+      }
+    } else if (hash.startsWith('#/guns')) {
+      state.tab = 'guns';
+      state.mapId = null;
+    } else {
+      state.tab = 'maps';
+      state.mapId = null;
+    }
+    render();
+    window.scrollTo(0, 0);
+  }
+
   async function init() {
     try {
       const [site, maps, guns] = await Promise.all([load('site.json'), load('maps.json'), load('guns.json')]);
@@ -35,7 +57,7 @@
         guns: guns.guns || [],
         gunsNote: guns.note || ''
       });
-      render();
+      updateFromHash();
     } catch (e) {
       console.error(e);
       view.innerHTML = `<div class="empty"><p>Could not load data files: ${esc(e.message)}</p></div>`;
@@ -76,7 +98,7 @@
     const term = q.value.trim().toLowerCase();
 
     return `
-      <button class="back-btn" data-back>‹ Back to All Maps</button>
+      <a href="#/maps" class="back-btn">‹ Back to All Maps</a>
 
       <div class="map-title-row">
         <div>
@@ -211,7 +233,7 @@
     return `
       ${state.mapsNote ? `<p class="note">ℹ️ ${esc(state.mapsNote)}</p>` : ''}
       ${filteredMaps.length ? filteredMaps.map((m) => `
-        <button class="card" data-map="${esc(m.id)}">
+        <a href="#/maps/${esc(m.id)}" class="card">
           <div class="card-header">
             <h2>${esc(m.name)}</h2>
           </div>
@@ -222,7 +244,7 @@
           <div class="chips">
             ${m.modes.map((x) => `<span class="chip ${x === 'Hardpoint' ? 'hp-chip' : (x === 'Search & Destroy' ? 'snd-chip' : '')}">${esc(x)}</span>`).join('')}
           </div>
-        </button>
+        </a>
       `).join('') : '<p class="empty">No maps matching search criteria.</p>'}
     `;
   }
@@ -259,7 +281,7 @@
 
     view.innerHTML = state.tab === 'maps' ? mapsListView(term) : gunsView(term);
 
-    document.querySelectorAll('.tabs button').forEach((b) => {
+    document.querySelectorAll('.tabs a').forEach((b) => {
       const isCurrent = b.dataset.tab === state.tab;
       if (isCurrent) {
         b.setAttribute('aria-current', 'page');
@@ -270,40 +292,12 @@
   }
 
   document.addEventListener('click', (e) => {
-    const tabBtn = e.target.closest('[data-tab]');
-    const mapCard = e.target.closest('[data-map]');
-    const backBtn = e.target.closest('[data-back]');
     const modeBtn = e.target.closest('[data-mode]');
     const hpBtn = e.target.closest('[data-hp]');
     const prevHpBtn = e.target.closest('[data-prev-hp]');
     const nextHpBtn = e.target.closest('[data-next-hp]');
     const calloutPin = e.target.closest('[data-callout-pin]');
     const clsBtn = e.target.closest('[data-cls]');
-
-    if (tabBtn) {
-      state.tab = tabBtn.dataset.tab;
-      state.mapId = null;
-      render();
-      window.scrollTo(0, 0);
-      return;
-    }
-
-    if (mapCard) {
-      state.mapId = mapCard.dataset.map;
-      state.mode = 'hardpoint';
-      state.activeHp = 'p1';
-      state.activeCallout = null;
-      render();
-      window.scrollTo(0, 0);
-      return;
-    }
-
-    if (backBtn) {
-      state.mapId = null;
-      render();
-      window.scrollTo(0, 0);
-      return;
-    }
 
     if (modeBtn) {
       state.mode = modeBtn.dataset.mode;
@@ -349,6 +343,8 @@
     q.value = '';
     render();
   });
+
+  window.addEventListener('hashchange', updateFromHash);
 
   init();
 })();

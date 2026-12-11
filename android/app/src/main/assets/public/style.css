@@ -149,7 +149,7 @@ main {
   padding-right: var(--safe-right);
 }
 
-.tabs button {
+.tabs a {
   flex: 1;
   padding: 10px 0 8px;
   background: none;
@@ -161,6 +161,7 @@ main {
   align-items: center;
   gap: 3px;
   cursor: pointer;
+  text-decoration: none;
   transition: color 0.15s;
 }
 
@@ -168,7 +169,7 @@ main {
   font-size: 1.2rem;
 }
 
-.tabs button[aria-current=page] {
+.tabs a[aria-current=page] {
   color: var(--accent);
   box-shadow: inset 0 3px 0 var(--accent);
 }
@@ -185,14 +186,11 @@ main {
   margin-bottom: 12px;
   color: inherit;
   font: inherit;
+  text-decoration: none;
   transition: transform 0.12s, border-color 0.15s, background-color 0.15s;
 }
 
-button.card {
-  cursor: pointer;
-}
-
-button.card:active {
+.card:active {
   transform: scale(0.985);
   background: var(--panel-hover);
   border-color: var(--accent);
@@ -266,6 +264,7 @@ button.card:active {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  text-decoration: none;
 }
 
 .back-btn:active {
